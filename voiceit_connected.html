@@ -1,122 +1,24 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VoiceIt — Voice Studio</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VoiceIt — Live Voice Studio</title>
 <style>
-:root{--bg:#0b1020;--panel:#121a30;--panel2:#18233d;--line:#283653;--text:#f4f7ff;--muted:#9eacc8;--accent:#8b7cff;--accent2:#35d6c3;--danger:#ff7b8b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#27315d 0%,transparent 60%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}
-.wrap{max-width:1080px;margin:auto;padding:26px 20px 60px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}.brand{display:flex;gap:12px;align-items:center}.brand svg{width:46px;height:46px}.brandname{font-size:23px;font-weight:800;letter-spacing:-.7px}.brandname span{color:var(--accent2)}.tag{color:var(--muted);font-size:12px;border:1px solid var(--line);border-radius:999px;padding:7px 12px}
-.hero{margin-bottom:26px}.eyebrow{color:var(--accent2);font-weight:700;text-transform:uppercase;letter-spacing:1.7px;font-size:11px}.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:10px 0}.hero p{color:var(--muted);max-width:650px;margin:0}
-.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.card{background:linear-gradient(160deg,rgba(25,36,62,.97),rgba(16,24,44,.98));border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 55px #0003}.card h2{font-size:17px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
-.drop{border:1.5px dashed #526184;background:#0e172b;border-radius:15px;padding:26px 16px;text-align:center;cursor:pointer;transition:.2s}.drop:hover,.drop.drag{border-color:var(--accent2);background:#13243a}.drop strong{display:block;margin:8px 0 3px}.drop small{color:var(--muted)}.uploadicon{font-size:26px;color:var(--accent2)}input[type=file]{display:none}
-.fileinfo{display:none;margin-top:12px;padding:11px 13px;background:#0d172b;border:1px solid var(--line);border-radius:10px;color:#dce6ff;font-size:13px;overflow-wrap:anywhere}
-label{display:block;color:#dce5fb;font-weight:650;font-size:13px;margin:19px 0 8px}select{width:100%;padding:13px 14px;color:var(--text);background:#0d172b;border:1px solid var(--line);border-radius:11px;font:inherit;outline:none}select:focus{border-color:var(--accent)}
-.presets{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:10px}.preset{border:1px solid var(--line);background:#101a30;color:var(--text);padding:11px;border-radius:11px;text-align:left;cursor:pointer}.preset:hover,.preset.active{border-color:var(--accent);background:#24254a}.preset b{display:block;font-size:13px}.preset small{color:var(--muted);font-size:11px}
-.actions{display:flex;gap:10px;margin-top:18px}.btn{border:0;border-radius:11px;padding:13px 17px;font-weight:750;font-size:14px;cursor:pointer}.primary{background:linear-gradient(100deg,var(--accent),#5e9dff);color:white;flex:1}.primary:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#202c47;color:#dce6ff}
-.status{margin-top:14px;color:var(--muted);font-size:13px;min-height:22px}.status.error{color:var(--danger)}.status.good{color:var(--accent2)}
-.playerbox{background:#0d172b;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:15px;display:none}.playerbox audio{width:100%;margin-top:10px}.download{display:inline-block;color:var(--accent2);font-weight:700;font-size:13px;margin-top:10px;text-decoration:none}
-.feature{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.feature:last-child{border:0}.featureicon{width:36px;height:36px;display:grid;place-items:center;background:#24264a;border-radius:10px;font-size:18px}.feature b{display:block;font-size:13px}.feature small{color:var(--muted)}
-.notice{margin-top:18px;background:#111d32;border:1px solid #344564;border-radius:12px;padding:12px;color:#aebbd5;font-size:12px}
-.footer{text-align:center;color:#72809e;font-size:12px;margin-top:26px}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.wrap{padding:18px 14px 40px}.card{padding:18px}.tag{display:none}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header class="top">
- <div class="brand">
-  <svg viewBox="0 0 64 64" role="img" aria-label="VoiceIt logo">
-   <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b7cff"/><stop offset="1" stop-color="#35d6c3"/></linearGradient></defs>
-   <rect x="2" y="2" width="60" height="60" rx="19" fill="#1b2845" stroke="#405078"/>
-   <path d="M13 33h5l4-12 6 25 7-31 6 28 5-17 4 7h2" fill="none" stroke="url(#g)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  </svg>
-  <div class="brandname">Voice<span>It</span></div>
- </div>
- <div class="tag">VOICE STUDIO · BETA</div>
-</header>
-<section class="hero">
- <div class="eyebrow">Your sound, your style</div>
- <h1>Give your voice a new character.</h1>
- <p>Upload a recording, choose a sound style, and transform it. Preview and download your processed audio in seconds.</p>
-</section>
-<div class="layout">
- <main class="card">
-  <h2>Voice transformation</h2><p class="sub">Start with an audio recording you own or have permission to use.</p>
-  <label for="audioFile" style="margin-top:0">Your audio</label>
-  <div class="drop" id="dropZone" tabindex="0" role="button" aria-label="Choose audio file">
-   <div class="uploadicon">⇧</div><strong>Drop an audio file here</strong><small>or tap to browse · MP3, WAV, M4A, OGG · max 20 MB</small>
-  </div>
-  <input id="audioFile" type="file" accept="audio/*">
-  <div class="fileinfo" id="fileInfo"></div>
-  <label for="effect">Choose a voice effect</label>
-  <select id="effect">
-   <option value="bright">Bright & expressive</option>
-   <option value="deep">Deep cinematic</option>
-   <option value="soft">Soft & calm</option>
-   <option value="robot">Friendly robot</option>
-   <option value="fantasy">Fantasy creature</option>
-   <option value="storyteller">Warm storyteller</option>
-   <option value="playful">Playful cartoon-style</option>
-  </select>
-  <div class="presets" id="presets">
-   <button class="preset active" data-value="bright"><b>✨ Bright</b><small>Clear and lively</small></button>
-   <button class="preset" data-value="deep"><b>🎬 Deep</b><small>Lower, cinematic tone</small></button>
-   <button class="preset" data-value="soft"><b>🌙 Soft</b><small>Gentle and smooth</small></button>
-   <button class="preset" data-value="robot"><b>🤖 Robot</b><small>Electronic character</small></button>
-   <button class="preset" data-value="fantasy"><b>🐉 Fantasy</b><small>Playful creature effect</small></button>
-   <button class="preset" data-value="storyteller"><b>📖 Storyteller</b><small>Warm narration</small></button>
-  </div>
-  <div class="actions"><button class="btn primary" id="transformBtn" disabled>Transform voice</button><button class="btn secondary" id="resetBtn">Reset</button></div>
-  <div class="status" id="status" aria-live="polite">Choose an audio file to begin.</div>
-  <div class="playerbox" id="resultBox">
-   <b>Your transformed audio</b>
-   <audio id="resultAudio" controls></audio>
-   <a class="download" id="downloadLink" download="voiceit-transformed.wav">↓ Download transformed audio</a>
-  </div>
- </main>
- <aside class="card">
-  <h2>Studio features</h2><p class="sub">Simple tools to shape your recording.</p>
-  <div class="feature"><div class="featureicon">🎚️</div><div><b>Seven sound styles</b><small>Choose a preset for a different audio character.</small></div></div>
-  <div class="feature"><div class="featureicon">⚡</div><div><b>Quick processing</b><small>Audio is processed by the VoiceIt server.</small></div></div>
-  <div class="feature"><div class="featureicon">🎧</div><div><b>Listen before saving</b><small>Preview the result and download it.</small></div></div>
-  <div class="feature"><div class="featureicon">🔒</div><div><b>Temporary processing</b><small>Uploaded files are processed temporarily and not kept as a voice library.</small></div></div>
-  <div class="notice"><b>Beta note:</b> These are audio effects, not AI voice cloning or exact voices of copyrighted cartoon characters. Original neural character voices can be added in a later version.</div>
- </aside>
-</div>
-<div class="footer">VoiceIt · Make your voice sound different.</div>
-</div>
+:root{--bg:#0b1020;--line:#283653;--text:#f4f7ff;--muted:#9eacc8;--accent:#8b7cff;--teal:#35d6c3}*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#27315d 0%,transparent 60%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif}.wrap{max-width:1000px;margin:auto;padding:26px 20px 55px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:36px}.brand{display:flex;align-items:center;gap:12px}.brand svg{width:48px;height:48px}.brandname{font-size:24px;font-weight:850}.brandname span{color:var(--teal)}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:7px 12px}.hero{margin-bottom:25px}.eyebrow{color:var(--teal);font-weight:750;font-size:11px;letter-spacing:1.7px;text-transform:uppercase}.hero h1{font-size:clamp(30px,5vw,45px);line-height:1.1;margin:9px 0}.hero p,.sub{color:var(--muted)}.hero p{max-width:660px}.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.card{background:linear-gradient(155deg,#19243e,#10182c);border:1px solid var(--line);border-radius:20px;padding:23px;box-shadow:0 18px 55px #0003}.card h2{font-size:18px;margin:0 0 4px}.sub{font-size:13px;margin:0 0 19px}.recorder{background:#0d172b;border:1px solid #334564;border-radius:17px;padding:24px 18px;text-align:center}.mic{width:76px;height:76px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:#22294c;color:#b8afff;font-size:31px;border:1px solid #514d88}.mic.recording{background:#492538;border-color:#a94e69;color:#ff9cad;animation:pulse 1.4s infinite}@keyframes pulse{50%{box-shadow:0 0 0 12px #ff71851a}}.recstate{font-weight:750;font-size:16px}.timer{color:var(--teal);font-size:25px;font-weight:800;margin:5px 0 14px}.hint{font-size:12px;color:var(--muted)}.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:12px;padding:13px 19px;font-weight:800;font-size:14px;cursor:pointer}.btn:disabled{opacity:.4;cursor:not-allowed}.record{background:linear-gradient(100deg,#ff7185,#d34f80);color:white}.stop,.secondary{background:#263653;color:#eef3ff}.primary{background:linear-gradient(100deg,var(--accent),#5e9dff);color:white;min-width:190px}label{display:block;font-size:13px;font-weight:700;margin:21px 0 8px}select{width:100%;padding:13px 14px;background:#0d172b;color:var(--text);border:1px solid var(--line);border-radius:11px;font:inherit}.presets{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:10px}.preset{background:#101a30;border:1px solid var(--line);color:var(--text);padding:11px;border-radius:11px;text-align:left;cursor:pointer}.preset.active{border-color:var(--accent);background:#24254a}.preset b{display:block;font-size:13px}.preset small{color:var(--muted);font-size:11px}audio{width:100%;margin-top:13px}.preview,.result{display:none;margin-top:15px;padding:14px;background:#0d172b;border:1px solid var(--line);border-radius:13px;text-align:left}.download{display:inline-block;color:var(--teal);font-weight:750;font-size:13px;margin-top:9px;text-decoration:none}.status{min-height:22px;margin-top:13px;font-size:13px;color:var(--muted)}.status.error{color:#ff9cad}.status.good{color:var(--teal)}.feature{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.ico{width:37px;height:37px;display:grid;place-items:center;background:#24264a;border-radius:10px}.feature b{display:block;font-size:13px}.feature small{color:var(--muted)}.note{margin-top:17px;padding:13px;background:#111d32;border:1px solid #344564;border-radius:12px;color:#afbdd7;font-size:12px}.footer{text-align:center;color:#72809e;font-size:12px;margin-top:25px}@media(max-width:740px){.grid{grid-template-columns:1fr}.wrap{padding:18px 13px 40px}.card{padding:18px}.tag{display:none}}
+</style></head><body><div class="wrap">
+<header class="top"><div class="brand"><svg viewBox="0 0 64 64" aria-label="VoiceIt logo"><defs><linearGradient id="g"><stop stop-color="#8b7cff"/><stop offset="1" stop-color="#35d6c3"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="19" fill="#1b2845" stroke="#405078"/><path d="M13 33h5l4-12 6 25 7-31 6 28 5-17 4 7h2" fill="none" stroke="url(#g)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="brandname">Voice<span>It</span></div></div><div class="tag">LIVE MIC STUDIO · BETA</div></header>
+<section class="hero"><div class="eyebrow">Speak it. Transform it.</div><h1>Your voice, with a different character.</h1><p>Record directly with your microphone, choose a sound style, and listen to the transformed result. No audio-file upload needed.</p></section>
+<div class="grid"><main class="card"><h2>Live voice recorder</h2><p class="sub">Allow microphone access, record a short phrase, then transform it.</p>
+<div class="recorder"><div class="mic" id="micIcon">🎙️</div><div class="recstate" id="recState">Ready to record</div><div class="timer" id="timer">00:00</div><div class="hint" id="micHint">Your browser will ask for microphone permission when you start.</div><div class="controls"><button class="btn record" id="startBtn">● Start recording</button><button class="btn stop" id="stopBtn" disabled>■ Stop</button></div></div>
+<div class="preview" id="previewBox"><b>Your recording</b><audio id="previewAudio" controls></audio><div class="hint">Listen to your original recording before transforming it.</div></div>
+<label for="effect">Choose a voice effect</label><select id="effect"><option value="bright">Bright & expressive</option><option value="deep">Deep cinematic</option><option value="soft">Soft & calm</option><option value="robot">Friendly robot</option><option value="fantasy">Fantasy creature</option><option value="storyteller">Warm storyteller</option><option value="playful">Playful cartoon-style</option></select>
+<div class="presets"><button class="preset active" data-value="bright"><b>✨ Bright</b><small>Clear and lively</small></button><button class="preset" data-value="deep"><b>🎬 Deep</b><small>Lower tone</small></button><button class="preset" data-value="soft"><b>🌙 Soft</b><small>Gentle and smooth</small></button><button class="preset" data-value="robot"><b>🤖 Robot</b><small>Electronic character</small></button><button class="preset" data-value="fantasy"><b>🐉 Fantasy</b><small>Playful creature</small></button><button class="preset" data-value="storyteller"><b>📖 Storyteller</b><small>Warm narration</small></button></div>
+<div class="controls"><button class="btn primary" id="transformBtn" disabled>Transform my voice</button><button class="btn secondary" id="againBtn">Record again</button></div><div class="status" id="status" aria-live="polite">Start recording to begin.</div><div class="result" id="resultBox"><b>Transformed voice</b><audio id="resultAudio" controls></audio><a class="download" id="downloadLink" download="voiceit-transformed.wav">↓ Download result</a></div>
+</main><aside class="card"><h2>How it works</h2><p class="sub">Three simple steps.</p><div class="feature"><div class="ico">🎙️</div><div><b>1. Speak into your mic</b><small>Record directly in the browser. No file picker.</small></div></div><div class="feature"><div class="ico">🎛️</div><div><b>2. Choose a style</b><small>Pick one of the available sound effects.</small></div></div><div class="feature"><div class="ico">🎧</div><div><b>3. Hear the result</b><small>Play back and download your transformed recording.</small></div></div><div class="note"><b>Microphone privacy:</b> Your browser asks permission before recording. The recording is sent to VoiceIt's server only when you press Transform. It is processed temporarily and not stored as a voice library.<br><br><b>Beta limitation:</b> These are audio effects, not exact cartoon-character imitation or AI voice cloning. This version records first and transforms after you stop; it is not real-time live voice changing.</div></aside></div><div class="footer">VoiceIt · Speak it. Transform it.</div></div>
 <script>
-const $=id=>document.getElementById(id);
-let selectedFile=null, resultUrl=null;
-const drop=$('dropZone'), fileInput=$('audioFile'), btn=$('transformBtn'), effect=$('effect');
-function setStatus(msg,type=''){const s=$('status');s.textContent=msg;s.className='status '+type;}
-function choose(file){
- if(!file)return;
- if(!file.type.startsWith('audio/') && !/\.(mp3|wav|m4a|ogg|aac|flac)$/i.test(file.name)){setStatus('Please choose a supported audio file.','error');return;}
- if(file.size>20*1024*1024){setStatus('That file is larger than 20 MB. Choose a smaller recording.','error');return;}
- selectedFile=file;$('fileInfo').style.display='block';$('fileInfo').textContent='Selected: '+file.name+' · '+(file.size/1024/1024).toFixed(2)+' MB';btn.disabled=false;setStatus('Ready to transform.','good');$('resultBox').style.display='none';
-}
-drop.addEventListener('click',()=>fileInput.click());
-drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fileInput.click();}});
-fileInput.addEventListener('change',e=>choose(e.target.files[0]));
-['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag');}));
-['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag');}));
-drop.addEventListener('drop',e=>choose(e.dataTransfer.files[0]));
-document.querySelectorAll('.preset').forEach(p=>p.addEventListener('click',()=>{document.querySelectorAll('.preset').forEach(x=>x.classList.remove('active'));p.classList.add('active');effect.value=p.dataset.value;}));
-effect.addEventListener('change',()=>{document.querySelectorAll('.preset').forEach(x=>x.classList.toggle('active',x.dataset.value===effect.value));});
-btn.addEventListener('click',async()=>{
- if(!selectedFile)return;
- btn.disabled=true;setStatus('Transforming your recording… this can take a little while.');
- const data=new FormData();data.append('file',selectedFile);data.append('preset',effect.value);
- try{
-  const response=await fetch('/v1/transform',{method:'POST',body:data});
-  if(!response.ok){let message='The server could not process this recording.';try{const j=await response.json();message=j.detail||message;}catch{}throw new Error(message);}
-  const blob=await response.blob();if(resultUrl)URL.revokeObjectURL(resultUrl);resultUrl=URL.createObjectURL(blob);
-  $('resultAudio').src=resultUrl;$('downloadLink').href=resultUrl;$('resultBox').style.display='block';setStatus('Done! Your transformed recording is ready.','good');
- }catch(err){setStatus(err.message+' Check the Render logs if this keeps happening.','error');}
- finally{btn.disabled=false;}
-});
-$('resetBtn').addEventListener('click',()=>{selectedFile=null;fileInput.value='';$('fileInfo').style.display='none';$('resultBox').style.display='none';if(resultUrl){URL.revokeObjectURL(resultUrl);resultUrl=null;}btn.disabled=true;effect.value='bright';document.querySelectorAll('.preset').forEach(x=>x.classList.toggle('active',x.dataset.value==='bright'));setStatus('Choose an audio file to begin.');});
-</script>
-</body></html>
+const $=id=>document.getElementById(id);let stream=null,recorder=null,chunks=[],recordedBlob=null,recordUrl=null,resultUrl=null,timerId=null,startAt=0;
+function status(msg,type=''){const s=$('status');s.textContent=msg;s.className='status '+type}
+function clock(){const n=Math.floor((Date.now()-startAt)/1000);$('timer').textContent=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+function mimeType(){return ['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||''}
+$('startBtn').onclick=async()=>{try{if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw new Error('This browser does not support microphone recording. Try an up-to-date Chrome browser.');stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];const mt=mimeType();recorder=mt?new MediaRecorder(stream,{mimeType:mt}):new MediaRecorder(stream);recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};recorder.onstop=()=>{recordedBlob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});if(recordUrl)URL.revokeObjectURL(recordUrl);recordUrl=URL.createObjectURL(recordedBlob);$('previewAudio').src=recordUrl;$('previewBox').style.display='block';$('transformBtn').disabled=!recordedBlob.size;$('recState').textContent='Recording ready';$('micIcon').classList.remove('recording');$('micIcon').textContent='🎙️';$('micHint').textContent='Listen to your recording, then transform it.';stream?.getTracks().forEach(t=>t.stop());stream=null;status('Recording captured. Choose an effect and transform your voice.','good')};recorder.start();startAt=Date.now();clock();timerId=setInterval(clock,300);$('startBtn').disabled=true;$('stopBtn').disabled=false;$('transformBtn').disabled=true;$('recState').textContent='Recording…';$('micIcon').classList.add('recording');$('micIcon').textContent='🔴';$('micHint').textContent='Speak clearly. Press Stop when you are finished.';status('Recording from your microphone…')}catch(e){status(e.message||'Could not access your microphone. Check browser permissions.','error')}};
+$('stopBtn').onclick=()=>{if(recorder&&recorder.state!=='inactive')recorder.stop();clearInterval(timerId);$('startBtn').disabled=false;$('stopBtn').disabled=true};
+document.querySelectorAll('.preset').forEach(p=>p.onclick=()=>{document.querySelectorAll('.preset').forEach(x=>x.classList.remove('active'));p.classList.add('active');$('effect').value=p.dataset.value});$('effect').onchange=()=>document.querySelectorAll('.preset').forEach(x=>x.classList.toggle('active',x.dataset.value===$('effect').value));
+$('againBtn').onclick=()=>{recordedBlob=null;$('previewBox').style.display='none';$('resultBox').style.display='none';$('transformBtn').disabled=true;$('timer').textContent='00:00';$('recState').textContent='Ready to record';$('micHint').textContent='Your browser will ask for microphone permission when you start.';status('Ready for a new recording.')};
+$('transformBtn').onclick=async()=>{if(!recordedBlob)return;const b=$('transformBtn');b.disabled=true;status('Transforming your recording…');const ext=recordedBlob.type.includes('mp4')?'m4a':'webm';const fd=new FormData();fd.append('file',recordedBlob,'voice-recording.'+ext);fd.append('preset',$('effect').value);try{const r=await fetch('/v1/transform',{method:'POST',body:fd});if(!r.ok){let msg='The server could not transform this recording.';try{const j=await r.json();msg=j.detail||msg}catch{}throw new Error(msg)}const blob=await r.blob();if(resultUrl)URL.revokeObjectURL(resultUrl);resultUrl=URL.createObjectURL(blob);$('resultAudio').src=resultUrl;$('downloadLink').href=resultUrl;$('resultBox').style.display='block';status('Done! Your transformed voice is ready.','good')}catch(e){status(e.message+' Check the Render logs if it continues.','error')}finally{b.disabled=false}};
+</script></body></html>

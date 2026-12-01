@@ -1,22 +1,12 @@
-# VoiceIt v2
+# VoiceIt microphone recorder update
 
-A small FastAPI + FFmpeg audio-effects app with a responsive web UI.
+This update replaces file selection with direct browser microphone recording. The browser records with MediaRecorder and sends the recording to `/v1/transform` after the user presses Transform.
 
-## Deploy on Render
-1. Replace the files in your existing GitHub repository with the contents of this folder.
-2. Keep `render.yaml` at the repository root.
-3. In Render, trigger a new deploy for the existing service (or sync the Blueprint).
-4. Check `/health`; it should return `status: ok` and `ffmpeg: true`.
-
-## Local run
-Install FFmpeg, then:
-```bash
-pip install -r requirements.txt
-uvicorn server:app --reload
-```
-Open http://127.0.0.1:8000
+## Deploy
+Replace the files in your GitHub repository root with these files, commit, and redeploy the Render service.
 
 ## Notes
-- Supports audio upload up to 20 MB; output is WAV.
-- This version uses FFmpeg audio effects, not AI voice cloning or exact copyrighted character voices.
-- Uploaded audio is held in a temporary server directory during processing and removed afterward.
+- The site must use HTTPS (Render provides this).
+- The browser asks permission for microphone access.
+- This records first, then transforms after Stop; it is not real-time live voice changing.
+- Audio effects are not AI voice cloning or exact cartoon-character imitation.
