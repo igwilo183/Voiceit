@@ -1,23 +1,122 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VoiceIt — Voice Studio</title>
 <style>
-:root{--bg:#0b1020;--panel:#131a2e;--panel2:#18223a;--text:#eef3ff;--muted:#91a0bf;--accent:#8b7cff;--cyan:#56d8e7;--line:#26324d;--green:#65d7a4}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0,#1b2143 0,transparent 36%),var(--bg);font:15px Inter,system-ui,sans-serif;color:var(--text)}.layout{display:grid;grid-template-columns:240px 1fr;min-height:100vh}.side{border-right:1px solid var(--line);padding:24px 16px;background:#0c1222}.brand{font-size:24px;font-weight:800;letter-spacing:-1px;padding:4px 10px 28px}.brand span{color:var(--accent)}.nav{display:grid;gap:8px}.nav button{border:0;color:var(--muted);text-align:left;background:transparent;padding:12px;border-radius:12px;font:inherit;cursor:pointer}.nav button.active,.nav button:hover{background:var(--panel2);color:white}.side-note{margin:28px 8px;padding:14px;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:13px;line-height:1.5}.main{padding:30px;max-width:1440px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}.eyebrow{color:var(--muted);font-size:13px}.title{font-size:30px;font-weight:750;margin:5px 0}.profile{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:9px 13px;color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.card{background:linear-gradient(160deg,var(--panel),#11182b);border:1px solid var(--line);border-radius:18px;padding:18px}.metric label{color:var(--muted);font-size:13px}.metric strong{display:block;font-size:27px;margin:8px 0}.delta{font-size:12px;color:var(--green)}.grid2{display:grid;grid-template-columns:1.3fr .7fr;gap:16px}.section-title{font-weight:700;font-size:18px;margin:0 0 14px}.upload{border:1px dashed #48577a;border-radius:16px;padding:24px;text-align:center;background:#11192d}.upload input{max-width:100%;margin:12px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.field label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}.field select,.field input{width:100%;background:#0d1426;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px}.presets{display:grid;grid-template-columns:1fr 1fr;gap:10px}.preset{padding:12px;border:1px solid var(--line);border-radius:12px;background:#10182a;cursor:pointer;color:var(--text)}.preset:hover,.preset.selected{border-color:var(--accent);background:#201d42}.btn{border:0;background:linear-gradient(100deg,var(--accent),#5f9cff);color:white;border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer}.btn.secondary{background:#202a43;border:1px solid var(--line)}.full{width:100%;margin-top:16px}.status{color:var(--muted);margin-top:12px;min-height:22px}.wave{height:78px;display:flex;align-items:center;justify-content:center;gap:4px;margin:16px 0}.wave i{display:block;width:4px;border-radius:5px;background:linear-gradient(var(--accent),var(--cyan));height:var(--h)}.table{width:100%;border-collapse:collapse}.table th,.table td{padding:12px 8px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}.table th{color:var(--muted);font-weight:500}.pill{display:inline-block;border-radius:99px;padding:5px 8px;background:#19342f;color:var(--green);font-size:12px}.api{font-family:ui-monospace,monospace;background:#0c1324;border:1px solid var(--line);padding:10px;border-radius:10px;color:#a8b6d7;overflow:auto}.small{font-size:12px;color:var(--muted);line-height:1.5}.hide{display:none}@media(max-width:900px){.layout{grid-template-columns:1fr}.side{border-right:0;border-bottom:1px solid var(--line);padding:12px}.brand{padding:5px 8px 10px}.nav{grid-template-columns:repeat(4,1fr)}.nav button{font-size:12px;text-align:center;padding:9px}.side-note{display:none}.main{padding:18px}.metrics{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}@media(max-width:520px){.controls,.presets{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
-</style></head>
-<body><div class="layout"><aside class="side"><div class="brand">voice<span>it</span> ✦</div><nav class="nav"><button class="active" data-view="studio">🎙 Studio</button><button data-view="library">🎭 Voice Library</button><button data-view="automation">⚡ Automations</button><button data-view="developer">⌘ Developer</button></nav><div class="side-note"><b>Creative voice tools</b><br>Use voices you own or have permission to transform. This demo is a UI prototype; audio conversion is not connected yet.</div></aside>
-<main class="main"><div class="top"><div><div class="eyebrow">VOICE WORKSPACE</div><div class="title" id="pageTitle">Voice Studio</div></div><div class="profile">Demo account ▾</div></div>
-<section id="studio"><div class="metrics"><div class="card metric"><label>Minutes processed</label><strong>128</strong><span class="delta">↑ 12% this month</span></div><div class="card metric"><label>Saved presets</label><strong>8</strong><span class="delta">Your voice collection</span></div><div class="card metric"><label>Exports</label><strong>24</strong><span class="delta">This month</span></div><div class="card metric"><label>Avg. processing</label><strong>—</strong><span class="delta">Backend connection</span></div></div>
-<div class="grid2"><div class="card"><h2 class="section-title">Transform your voice</h2><div class="upload">📁 <b>Choose an audio file</b><br><span class="small">WAV, MP3 or M4A — up to 20 MB; processing runs through your VoiceIt backend</span><br><input id="audioFile" type="file" accept="audio/*"><div id="fileName" class="small"></div></div><div class="controls"><div class="field"><label>Voice style</label><select id="voice"><option>Cartoon — playful</option><option>Cartoon — storyteller</option><option>Bright & expressive</option><option>Deep cinematic</option><option>Soft & calm</option><option>Robot</option><option>Fantasy creature</option><option>Custom voice (consented)</option></select></div><div class="field"><label>Output style</label><select id="effect"><option>Voice conversion</option><option>Pitch & tone styling</option><option>Sound effect</option><option>Text-to-speech (demo)</option></select></div><div class="field"><label>Intensity</label><input id="intensity" type="range" min="0" max="100" value="55"></div><div class="field"><label>Output format</label><select><option>WAV</option><option>MP3</option><option>OGG</option></select></div></div><button class="btn full" id="process">✨ Transform audio</button><audio id="resultAudio" controls class="hide" style="width:100%;margin-top:12px"></audio><a id="downloadResult" class="hide" style="display:inline-block;margin-top:10px;color:#9fa4ff" download="voiceit_output.wav">Download transformed audio</a><div class="status" id="status">Select a file to begin.</div></div>
-<div class="card"><h2 class="section-title">Quick voice presets</h2><div class="presets"><button class="preset" data-preset="Cartoon — playful">😄 Playful</button><button class="preset" data-preset="Deep cinematic">🎬 Deep</button><button class="preset" data-preset="Robot">🤖 Robot</button><button class="preset" data-preset="Fantasy creature">🐉 Creature</button><button class="preset" data-preset="Soft & calm">🌙 Calm</button><button class="preset" data-preset="Bright & expressive">✨ Bright</button></div><div class="wave" aria-label="decorative waveform">${Array.from({length:40},(_,i)=>`<i style="--h:${12+Math.abs(Math.sin(i*.7))*55}px"></i>`).join('')}</div><p class="small">Preset selection updates the studio controls. Audio effects run through the connected VoiceIt API when it is started.</p></div></div>
-<div class="card" style="margin-top:16px"><h2 class="section-title">Recent projects</h2><table class="table"><thead><tr><th>Project</th><th>Voice</th><th>Date</th><th>Status</th></tr></thead><tbody><tr><td>Demo narration</td><td>Bright & expressive</td><td>Today</td><td><span class="pill">Ready</span></td></tr><tr><td>Robot intro</td><td>Robot</td><td>Yesterday</td><td><span class="pill">Ready</span></td></tr><tr><td>Story sample</td><td>Cartoon — storyteller</td><td>Nov 28</td><td><span class="pill">Ready</span></td></tr></tbody></table></div></section>
-<section id="library" class="hide"><div class="card"><h2 class="section-title">Voice Library</h2><p class="small">Explore original voice styles and sound palettes. Presets are style-based rather than copies of specific copyrighted characters or real people.</p><div class="presets"><button class="preset" data-preset="Cartoon — playful">😄 Playful cartoon</button><button class="preset" data-preset="Cartoon — storyteller">📚 Storyteller</button><button class="preset" data-preset="Bright & expressive">✨ Bright / expressive</button><button class="preset" data-preset="Deep cinematic">🎬 Deep / cinematic</button><button class="preset" data-preset="Soft & calm">🌙 Calm / gentle</button><button class="preset" data-preset="Robot">🤖 Synthetic robot</button><button class="preset" data-preset="Fantasy creature">🐉 Fantasy creature</button><button class="preset" data-preset="Custom voice (consented)">🎚 Custom (with permission)</button></div></div></section>
-<section id="automation" class="hide"><div class="card"><h2 class="section-title">Automation Builder</h2><p>Build a simple audio workflow:</p><div class="controls"><div class="field"><label>Trigger</label><select><option>Upload audio</option><option>New recording</option><option>API request</option></select></div><div class="field"><label>Action</label><select><option>Apply selected voice preset</option><option>Normalize audio</option><option>Generate sound effect</option></select></div><div class="field"><label>Destination</label><select><option>Download result</option><option>Save to project</option><option>Webhook (later)</option></select></div><div class="field"><label>Workflow name</label><input placeholder="My voice workflow"></div></div><button class="btn" id="saveFlow">Save demo workflow</button><p id="flowStatus" class="status"></p></div></section>
-<section id="developer" class="hide"><div class="grid2"><div class="card"><h2 class="section-title">Developer Console</h2><p class="small">Prototype API configuration. Keys shown here are placeholders only.</p><label class="small">API endpoint</label><div class="api">https://api.voiceit.example/v1/transform</div><label class="small" style="display:block;margin-top:14px">Demo API key</label><div class="api">vi_demo_key_••••••••••</div><button class="btn secondary" style="margin-top:14px" id="copyEndpoint">Copy endpoint</button></div><div class="card"><h2 class="section-title">Usage overview</h2><p>Requests <b>—</b></p><p>Success rate <b>—</b></p><p>Latency <b>—</b></p><p class="small">Live metrics are not implemented in this starter.</p></div></div><div class="card" style="margin-top:16px"><h2 class="section-title">Integration example</h2><pre class="api">POST /v1/transform\nContent-Type: multipart/form-data\n\nfile: audio.wav\nvoice_preset: cartoon_playful\noutput_format: wav</pre><p class="small">Do not put private API keys in frontend code. Keep keys on a secure backend.</p></div></section>
-</main></div>
+:root{--bg:#0b1020;--panel:#121a30;--panel2:#18233d;--line:#283653;--text:#f4f7ff;--muted:#9eacc8;--accent:#8b7cff;--accent2:#35d6c3;--danger:#ff7b8b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#27315d 0%,transparent 60%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:26px 20px 60px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}.brand{display:flex;gap:12px;align-items:center}.brand svg{width:46px;height:46px}.brandname{font-size:23px;font-weight:800;letter-spacing:-.7px}.brandname span{color:var(--accent2)}.tag{color:var(--muted);font-size:12px;border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+.hero{margin-bottom:26px}.eyebrow{color:var(--accent2);font-weight:700;text-transform:uppercase;letter-spacing:1.7px;font-size:11px}.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:10px 0}.hero p{color:var(--muted);max-width:650px;margin:0}
+.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.card{background:linear-gradient(160deg,rgba(25,36,62,.97),rgba(16,24,44,.98));border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 55px #0003}.card h2{font-size:17px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+.drop{border:1.5px dashed #526184;background:#0e172b;border-radius:15px;padding:26px 16px;text-align:center;cursor:pointer;transition:.2s}.drop:hover,.drop.drag{border-color:var(--accent2);background:#13243a}.drop strong{display:block;margin:8px 0 3px}.drop small{color:var(--muted)}.uploadicon{font-size:26px;color:var(--accent2)}input[type=file]{display:none}
+.fileinfo{display:none;margin-top:12px;padding:11px 13px;background:#0d172b;border:1px solid var(--line);border-radius:10px;color:#dce6ff;font-size:13px;overflow-wrap:anywhere}
+label{display:block;color:#dce5fb;font-weight:650;font-size:13px;margin:19px 0 8px}select{width:100%;padding:13px 14px;color:var(--text);background:#0d172b;border:1px solid var(--line);border-radius:11px;font:inherit;outline:none}select:focus{border-color:var(--accent)}
+.presets{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:10px}.preset{border:1px solid var(--line);background:#101a30;color:var(--text);padding:11px;border-radius:11px;text-align:left;cursor:pointer}.preset:hover,.preset.active{border-color:var(--accent);background:#24254a}.preset b{display:block;font-size:13px}.preset small{color:var(--muted);font-size:11px}
+.actions{display:flex;gap:10px;margin-top:18px}.btn{border:0;border-radius:11px;padding:13px 17px;font-weight:750;font-size:14px;cursor:pointer}.primary{background:linear-gradient(100deg,var(--accent),#5e9dff);color:white;flex:1}.primary:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#202c47;color:#dce6ff}
+.status{margin-top:14px;color:var(--muted);font-size:13px;min-height:22px}.status.error{color:var(--danger)}.status.good{color:var(--accent2)}
+.playerbox{background:#0d172b;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:15px;display:none}.playerbox audio{width:100%;margin-top:10px}.download{display:inline-block;color:var(--accent2);font-weight:700;font-size:13px;margin-top:10px;text-decoration:none}
+.feature{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.feature:last-child{border:0}.featureicon{width:36px;height:36px;display:grid;place-items:center;background:#24264a;border-radius:10px;font-size:18px}.feature b{display:block;font-size:13px}.feature small{color:var(--muted)}
+.notice{margin-top:18px;background:#111d32;border:1px solid #344564;border-radius:12px;padding:12px;color:#aebbd5;font-size:12px}
+.footer{text-align:center;color:#72809e;font-size:12px;margin-top:26px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.wrap{padding:18px 14px 40px}.card{padding:18px}.tag{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand">
+  <svg viewBox="0 0 64 64" role="img" aria-label="VoiceIt logo">
+   <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b7cff"/><stop offset="1" stop-color="#35d6c3"/></linearGradient></defs>
+   <rect x="2" y="2" width="60" height="60" rx="19" fill="#1b2845" stroke="#405078"/>
+   <path d="M13 33h5l4-12 6 25 7-31 6 28 5-17 4 7h2" fill="none" stroke="url(#g)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="brandname">Voice<span>It</span></div>
+ </div>
+ <div class="tag">VOICE STUDIO · BETA</div>
+</header>
+<section class="hero">
+ <div class="eyebrow">Your sound, your style</div>
+ <h1>Give your voice a new character.</h1>
+ <p>Upload a recording, choose a sound style, and transform it. Preview and download your processed audio in seconds.</p>
+</section>
+<div class="layout">
+ <main class="card">
+  <h2>Voice transformation</h2><p class="sub">Start with an audio recording you own or have permission to use.</p>
+  <label for="audioFile" style="margin-top:0">Your audio</label>
+  <div class="drop" id="dropZone" tabindex="0" role="button" aria-label="Choose audio file">
+   <div class="uploadicon">⇧</div><strong>Drop an audio file here</strong><small>or tap to browse · MP3, WAV, M4A, OGG · max 20 MB</small>
+  </div>
+  <input id="audioFile" type="file" accept="audio/*">
+  <div class="fileinfo" id="fileInfo"></div>
+  <label for="effect">Choose a voice effect</label>
+  <select id="effect">
+   <option value="bright">Bright & expressive</option>
+   <option value="deep">Deep cinematic</option>
+   <option value="soft">Soft & calm</option>
+   <option value="robot">Friendly robot</option>
+   <option value="fantasy">Fantasy creature</option>
+   <option value="storyteller">Warm storyteller</option>
+   <option value="playful">Playful cartoon-style</option>
+  </select>
+  <div class="presets" id="presets">
+   <button class="preset active" data-value="bright"><b>✨ Bright</b><small>Clear and lively</small></button>
+   <button class="preset" data-value="deep"><b>🎬 Deep</b><small>Lower, cinematic tone</small></button>
+   <button class="preset" data-value="soft"><b>🌙 Soft</b><small>Gentle and smooth</small></button>
+   <button class="preset" data-value="robot"><b>🤖 Robot</b><small>Electronic character</small></button>
+   <button class="preset" data-value="fantasy"><b>🐉 Fantasy</b><small>Playful creature effect</small></button>
+   <button class="preset" data-value="storyteller"><b>📖 Storyteller</b><small>Warm narration</small></button>
+  </div>
+  <div class="actions"><button class="btn primary" id="transformBtn" disabled>Transform voice</button><button class="btn secondary" id="resetBtn">Reset</button></div>
+  <div class="status" id="status" aria-live="polite">Choose an audio file to begin.</div>
+  <div class="playerbox" id="resultBox">
+   <b>Your transformed audio</b>
+   <audio id="resultAudio" controls></audio>
+   <a class="download" id="downloadLink" download="voiceit-transformed.wav">↓ Download transformed audio</a>
+  </div>
+ </main>
+ <aside class="card">
+  <h2>Studio features</h2><p class="sub">Simple tools to shape your recording.</p>
+  <div class="feature"><div class="featureicon">🎚️</div><div><b>Seven sound styles</b><small>Choose a preset for a different audio character.</small></div></div>
+  <div class="feature"><div class="featureicon">⚡</div><div><b>Quick processing</b><small>Audio is processed by the VoiceIt server.</small></div></div>
+  <div class="feature"><div class="featureicon">🎧</div><div><b>Listen before saving</b><small>Preview the result and download it.</small></div></div>
+  <div class="feature"><div class="featureicon">🔒</div><div><b>Temporary processing</b><small>Uploaded files are processed temporarily and not kept as a voice library.</small></div></div>
+  <div class="notice"><b>Beta note:</b> These are audio effects, not AI voice cloning or exact voices of copyrighted cartoon characters. Original neural character voices can be added in a later version.</div>
+ </aside>
+</div>
+<div class="footer">VoiceIt · Make your voice sound different.</div>
+</div>
 <script>
-const VOICEIT_API_URL = window.location.origin;\nconst nav=document.querySelectorAll('[data-view]');nav.forEach(b=>b.onclick=()=>{nav.forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('main section').forEach(s=>s.classList.add('hide'));document.getElementById(b.dataset.view).classList.remove('hide');document.getElementById('pageTitle').textContent=({studio:'Voice Studio',library:'Voice Library',automation:'Automations',developer:'Developer Dashboard'})[b.dataset.view]});
-document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{document.getElementById('voice').value=b.dataset.preset;document.querySelectorAll('[data-preset]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');document.getElementById('status').textContent='Preset selected: '+b.dataset.preset});document.getElementById('audioFile').onchange=e=>{let f=e.target.files[0];document.getElementById('fileName').textContent=f?`Selected: ${f.name} (${Math.round(f.size/1024)} KB)`:'';document.getElementById('status').textContent=f?'Ready for a connected voice engine.':'Select a file to begin.'};document.getElementById('process').onclick=async()=>{let f=document.getElementById('audioFile').files[0];if(!f){document.getElementById('status').textContent='Please choose an audio file first.';return;}const status=document.getElementById('status');status.textContent='Processing audio…';const fd=new FormData();fd.append('file',f);fd.append('voice_preset',document.getElementById('voice').value);try{const r=await fetch(VOICEIT_API_URL+'/v1/transform',{method:'POST',body:fd});if(!r.ok){let err='Backend error '+r.status;try{const j=await r.json();err=j.detail||err}catch{}throw new Error(err)}const blob=await r.blob();const url=URL.createObjectURL(blob);const audio=document.getElementById('resultAudio');audio.src=url;audio.classList.remove('hide');const dl=document.getElementById('downloadResult');dl.href=url;dl.classList.remove('hide');status.textContent='Transformation complete — preview or download your result.';}catch(e){status.textContent='Connection failed: '+e.message+' (is the VoiceIt backend running?)'}};document.getElementById('saveFlow').onclick=()=>document.getElementById('flowStatus').textContent='Demo workflow saved in this page session (not persisted).';document.getElementById('copyEndpoint').onclick=()=>navigator.clipboard?.writeText('https://api.voiceit.example/v1/transform');
-</script></body></html>
+const $=id=>document.getElementById(id);
+let selectedFile=null, resultUrl=null;
+const drop=$('dropZone'), fileInput=$('audioFile'), btn=$('transformBtn'), effect=$('effect');
+function setStatus(msg,type=''){const s=$('status');s.textContent=msg;s.className='status '+type;}
+function choose(file){
+ if(!file)return;
+ if(!file.type.startsWith('audio/') && !/\.(mp3|wav|m4a|ogg|aac|flac)$/i.test(file.name)){setStatus('Please choose a supported audio file.','error');return;}
+ if(file.size>20*1024*1024){setStatus('That file is larger than 20 MB. Choose a smaller recording.','error');return;}
+ selectedFile=file;$('fileInfo').style.display='block';$('fileInfo').textContent='Selected: '+file.name+' · '+(file.size/1024/1024).toFixed(2)+' MB';btn.disabled=false;setStatus('Ready to transform.','good');$('resultBox').style.display='none';
+}
+drop.addEventListener('click',()=>fileInput.click());
+drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fileInput.click();}});
+fileInput.addEventListener('change',e=>choose(e.target.files[0]));
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag');}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag');}));
+drop.addEventListener('drop',e=>choose(e.dataTransfer.files[0]));
+document.querySelectorAll('.preset').forEach(p=>p.addEventListener('click',()=>{document.querySelectorAll('.preset').forEach(x=>x.classList.remove('active'));p.classList.add('active');effect.value=p.dataset.value;}));
+effect.addEventListener('change',()=>{document.querySelectorAll('.preset').forEach(x=>x.classList.toggle('active',x.dataset.value===effect.value));});
+btn.addEventListener('click',async()=>{
+ if(!selectedFile)return;
+ btn.disabled=true;setStatus('Transforming your recording… this can take a little while.');
+ const data=new FormData();data.append('file',selectedFile);data.append('preset',effect.value);
+ try{
+  const response=await fetch('/v1/transform',{method:'POST',body:data});
+  if(!response.ok){let message='The server could not process this recording.';try{const j=await response.json();message=j.detail||message;}catch{}throw new Error(message);}
+  const blob=await response.blob();if(resultUrl)URL.revokeObjectURL(resultUrl);resultUrl=URL.createObjectURL(blob);
+  $('resultAudio').src=resultUrl;$('downloadLink').href=resultUrl;$('resultBox').style.display='block';setStatus('Done! Your transformed recording is ready.','good');
+ }catch(err){setStatus(err.message+' Check the Render logs if this keeps happening.','error');}
+ finally{btn.disabled=false;}
+});
+$('resetBtn').addEventListener('click',()=>{selectedFile=null;fileInput.value='';$('fileInfo').style.display='none';$('resultBox').style.display='none';if(resultUrl){URL.revokeObjectURL(resultUrl);resultUrl=null;}btn.disabled=true;effect.value='bright';document.querySelectorAll('.preset').forEach(x=>x.classList.toggle('active',x.dataset.value==='bright'));setStatus('Choose an audio file to begin.');});
+</script>
+</body></html>
